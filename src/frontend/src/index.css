@@ -1,0 +1,192 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.08 0.018 265;
+    --foreground: 0.97 0.01 270;
+    --card: 0.11 0.025 265;
+    --card-foreground: 0.97 0.01 270;
+    --popover: 0.1 0.025 265;
+    --popover-foreground: 0.97 0.01 270;
+    --primary: 0.88 0.16 200;
+    --primary-foreground: 0.08 0.018 265;
+    --secondary: 0.57 0.22 295;
+    --secondary-foreground: 0.97 0.01 270;
+    --muted: 0.15 0.03 265;
+    --muted-foreground: 0.72 0.03 265;
+    --accent: 0.7 0.25 330;
+    --accent-foreground: 0.97 0.01 270;
+    --destructive: 0.65 0.24 25;
+    --destructive-foreground: 0.97 0.01 270;
+    --border: 0.2 0.04 265;
+    --input: 0.2 0.04 265;
+    --ring: 0.88 0.16 200;
+    --radius: 0.75rem;
+    --chart-1: 0.88 0.16 200;
+    --chart-2: 0.57 0.22 295;
+    --chart-3: 0.7 0.25 330;
+    --chart-4: 0.6 0.2 270;
+    --chart-5: 0.75 0.18 180;
+    --sidebar: 0.09 0.02 265;
+    --sidebar-foreground: 0.97 0.01 270;
+    --sidebar-primary: 0.88 0.16 200;
+    --sidebar-primary-foreground: 0.08 0.018 265;
+    --sidebar-accent: 0.15 0.03 265;
+    --sidebar-accent-foreground: 0.97 0.01 270;
+    --sidebar-border: 0.2 0.04 265;
+    --sidebar-ring: 0.88 0.16 200;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background: radial-gradient(
+        ellipse at 20% 0%,
+        oklch(0.14 0.06 265 / 0.5) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at 80% 10%,
+        oklch(0.12 0.05 295 / 0.3) 0%,
+        transparent 50%
+      ), oklch(0.08 0.018 265);
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(
+      135deg,
+      oklch(0.88 0.16 200),
+      oklch(0.57 0.22 295) 50%,
+      oklch(0.7 0.25 330)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-cyan-purple {
+    background: linear-gradient(
+      135deg,
+      oklch(0.88 0.16 200),
+      oklch(0.57 0.22 295)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      oklch(0.88 0.16 200),
+      oklch(0.57 0.22 295)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass {
+    background: oklch(0.1 0.025 265 / 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid oklch(0.2 0.04 265);
+  }
+
+  .neon-glow-cyan {
+    box-shadow: 0 0 20px oklch(0.88 0.16 200 / 0.4), 0 0 40px
+      oklch(0.88 0.16 200 / 0.2);
+  }
+
+  .neon-glow-purple {
+    box-shadow: 0 0 20px oklch(0.57 0.22 295 / 0.4), 0 0 40px
+      oklch(0.57 0.22 295 / 0.2);
+  }
+
+  .card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px oklch(0.88 0.16 200 / 0.15), 0 0 0 1px
+      oklch(0.88 0.16 200 / 0.2);
+  }
+
+  .btn-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.88 0.16 200),
+      oklch(0.57 0.22 295)
+    );
+    transition: opacity 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-gradient:hover {
+    opacity: 0.9;
+    box-shadow: 0 0 24px oklch(0.88 0.16 200 / 0.5), 0 0 48px
+      oklch(0.57 0.22 295 / 0.3);
+  }
+
+  .hero-bg-glow {
+    background: radial-gradient(
+        ellipse 60% 50% at 70% 50%,
+        oklch(0.57 0.22 295 / 0.15) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 40% 40% at 30% 60%,
+        oklch(0.88 0.16 200 / 0.08) 0%,
+        transparent 70%
+      );
+  }
+
+  .section-bg-alt {
+    background: radial-gradient(
+      ellipse 80% 60% at 50% 100%,
+      oklch(0.14 0.06 265 / 0.6) 0%,
+      transparent 70%
+    );
+  }
+}
